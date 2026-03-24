@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da palavra</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="pergunta">
+    <h1>Jogo da palavra</h1>
+    <p>Tente Advinhar as musicas do veigh</p>
+    <div id="resp"></div>
+    
+    <button onclick="iniciarjogo()">Iniciar Jogo</button>
+    </div>
+
+    <script>
+        var acertos = 0;
+    const jogadores =  ["Novo Balanço","Vida Chique","Dos Prédios"];
+    const dicas = ["Uma das músicas mais famosas dele, vibe boa e fácil de curtir.", "Mostra o lado de conquista e evolução na vida, bem estilo trap.", "Faixa que representa bem a história dele e o nome do álbum."];;
+
+
+    for(pos = 0; pos < dicas.length; pos++){
+        document.getElementById("resp").innerHTML += dicas[pos] + "<br> <br>";
+    }
+
+
+
+    function iniciarjogo() {
+   
+
+    const chances = 3; 
+
+
+    for (let posicao = 0; posicao < jogadores.length; posicao++) {
+        let tentativa = 1;
+        let acertou = false;
+
+        
+        while (tentativa <= chances && acertou == false) {
+            let resposta = prompt("Dica: " + dicas[posicao] + "\nTentativa " + tentativa + " de " + chances);
+            
+            if (resposta === null) { 
+                alert("Jogo cancelado!");
+                return;
+            }
+
+           
+            if (resposta.trim().toLowerCase() === jogadores[posicao].toLowerCase()) {
+                alert("Acertou! O animal é " + jogadores[posicao]);
+                acertou = true;
+                acertos++
+            } else {
+                alert("Errado!");
+                tentativa++;
+            }
+        }
+
+        
+        if (!acertou) {
+            alert("As chances acabaram! O jogador era: " + jogadores[posicao]);
+        }
+    }
+
+    alert("Fim do jogo! você acertou "+ acertos + " Obrigado por jogar!");
+}
+</script>
+</body>
+</html>
